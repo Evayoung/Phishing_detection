@@ -1,0 +1,26 @@
+.phish-hero-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.phish-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.phish-body-copy {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--phish-muted);
+}
+
+.phish-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--phish-muted);
+}

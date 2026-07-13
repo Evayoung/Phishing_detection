@@ -17,16 +17,17 @@
 9. [Machine Learning Models](#9-machine-learning-models)
 10. [Model Performance Results](#10-model-performance-results)
 11. [The Web Application](#11-the-web-application)
-12. [Complete Setup Guide (From Scratch)](#12-complete-setup-guide-from-scratch)
-13. [How to Train the Models](#13-how-to-train-the-models)
-14. [How to Run the Application](#14-how-to-run-the-application)
-15. [How to Use the Application](#15-how-to-use-the-application)
-16. [Running Tests](#16-running-tests)
-17. [File-by-File Code Reference](#17-file-by-file-code-reference)
-18. [Common Errors and Fixes](#18-common-errors-and-fixes)
-19. [Project Methodology](#19-project-methodology)
-20. [Limitations and Future Work](#20-limitations-and-future-work)
-21. [References](#21-references)
+12. [System Screenshots](#12-system-screenshots)
+13. [Complete Setup Guide (From Scratch)](#13-complete-setup-guide-from-scratch)
+14. [How to Train the Models](#14-how-to-train-the-models)
+15. [How to Run the Application](#15-how-to-run-the-application)
+16. [How to Use the Application](#16-how-to-use-the-application)
+17. [Running Tests](#17-running-tests)
+18. [File-by-File Code Reference](#18-file-by-file-code-reference)
+19. [Common Errors and Fixes](#19-common-errors-and-fixes)
+20. [Project Methodology](#20-project-methodology)
+21. [Limitations and Future Work](#21-limitations-and-future-work)
+22. [References](#22-references)
 
 ---
 
@@ -505,7 +506,46 @@ The background uses layered radial gradients creating a blue-accented dark aesth
 
 ---
 
-## 12. Complete Setup Guide (From Scratch)
+
+---
+
+## 12. System Screenshots
+
+Here are the actual screenshots of the PhishGuard application in action, demonstrating its visual style, responsive layout, and classification capabilities:
+
+### A. Desktop Interface — Home Page
+This shows the cybersecurity-themed dark UI, the search form, the model performance dashboard comparison, and the feature extraction pipeline cards:
+![Desktop Home Page](screenshots/home_desktop.png)
+
+### B. Legitimate URL Scan Example
+Here is the result of scanning a legitimate URL (`https://www.google.com`). Notice the safe green theme badge and the confidence rating calculated by the Random Forest model:
+![Legitimate Scan Result](screenshots/scan_legitimate.png)
+
+### C. Phishing URL Scan Examples
+#### Example 1: IP-based Phishing URL
+Scanning a URL containing an IP address (`http://192.168.1.1.login-verify.xyz/secure/account?password=1&otp=2`) correctly flags it as phishing. The result card turns red:
+![Phishing Scan Result](screenshots/scan_phishing.png)
+
+#### Example 2: Brand Impersonation Phishing URL
+Scanning `http://paypal.com.secure-account.tk/login/verify/account` which impersonates Paypal and uses a suspicious `.tk` TLD also flags it as phishing:
+![Phishing Scan Result 2](screenshots/scan_phishing2.png)
+
+### D. Model Performance Metrics Dashboard
+The app dynamically displays the comparison results on the held-out test set between Random Forest and SVM, showing accuracy, precision, recall, and F1-score:
+![Model Performance Dashboard](screenshots/model_metrics.png)
+
+### E. Feature Extraction Pipeline Section
+This displays the 6 feature category cards explaining the 30 structural and lexical signals analyzed for every scan:
+![Feature Extraction Pipeline](screenshots/feature_pipeline.png)
+
+### F. Mobile Interface (Responsive Layout)
+PhishGuard is fully responsive and adjusts to mobile screen viewports (iPhone/Android width):
+<div align="center">
+  <img src="screenshots/home_mobile.png" width="375" alt="Mobile Home Page"/>
+</div>
+
+
+## 13. Complete Setup Guide (From Scratch)
 
 This section walks you through **everything** you need to do to get the project running on a Windows machine — from installing Python to seeing the app in your browser.
 
@@ -628,7 +668,7 @@ Or it will be downloaded automatically when you run training (Step 7).
 
 ---
 
-## 13. How to Train the Models
+## 14. How to Train the Models
 
 > **Note:** The `models/` directory already contains pre-trained models. You only need to re-train if you want to experiment with different parameters or if the model files are missing.
 
@@ -686,7 +726,7 @@ After training completes, the following files will be updated in `models/`:
 
 ---
 
-## 14. How to Run the Application
+## 15. How to Run the Application
 
 Make sure your virtual environment is active (you should see `(.venv)` in your prompt), then:
 
@@ -729,7 +769,7 @@ uvicorn.run("src.app:app", host="127.0.0.1", port=8086, reload=True)  # change t
 
 ---
 
-## 15. How to Use the Application
+## 16. How to Use the Application
 
 Once the app is running and you've opened `http://127.0.0.1:8085` in your browser:
 
@@ -778,7 +818,7 @@ Scroll further to see six cards explaining the six categories of features the sy
 
 ---
 
-## 16. Running Tests
+## 17. Running Tests
 
 The project includes a suite of **18 automated unit tests** that verify the feature extraction logic. These tests run independently of the web app and do not require the models to be loaded.
 
@@ -839,7 +879,7 @@ tests/test_features.py::TestExtractFeatures::test_feature_values_are_valid PASSE
 
 ---
 
-## 17. File-by-File Code Reference
+## 18. File-by-File Code Reference
 
 ### `run.py` — Application Entry Point
 
@@ -933,7 +973,7 @@ The CSS is split into modular partials following a BEM-inspired naming conventio
 
 ---
 
-## 18. Common Errors and Fixes
+## 19. Common Errors and Fixes
 
 ### `ModuleNotFoundError: No module named 'faststrap'`
 
@@ -1012,7 +1052,7 @@ py -m venv .venv
 
 ---
 
-## 19. Project Methodology
+## 20. Project Methodology
 
 This project was developed following the **Waterfall methodology**, a sequential software development approach with distinct, non-overlapping phases:
 
@@ -1046,7 +1086,7 @@ Phase 5: Deployment & Documentation
 
 ---
 
-## 20. Limitations and Future Work
+## 21. Limitations and Future Work
 
 ### Current Limitations
 
@@ -1070,7 +1110,7 @@ Phase 5: Deployment & Documentation
 
 ---
 
-## 21. References
+## 22. References
 
 - Mohammad, R. M., Thabtah, F., & McCluskey, L. (2015). *Phishing Websites Dataset*. UCI Machine Learning Repository. https://doi.org/10.24432/C51W2X
 - Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32.
